@@ -18,7 +18,7 @@ This skill wraps the full voice pipeline:
 - `mimo-tts-amr/` — skill source
 - `dist/mimo-tts-amr.skill` — packaged skill artifact ready to install
 
-## Use case
+## Use cases
 
 This is useful when you want to:
 
@@ -33,6 +33,32 @@ This is useful when you want to:
 - `gcc`
 - `libopencore-amrnb` development library available on the host
 
+## Quick start
+
+From the skill directory:
+
+```bash
+MIMO_API_KEY=your_key_here node scripts/mimo_tts_to_amr.js "你好，这是一次测试。"
+```
+
+The script prints a JSON object containing paths like:
+
+- `wavPath`
+- `pcmPath`
+- `amrPath`
+
+Use the returned `amrPath` as the final voice file.
+
+## Install
+
+You can install the packaged skill from:
+
+- `dist/mimo-tts-amr.skill`
+
+Or inspect and use the source directly under:
+
+- `mimo-tts-amr/`
+
 ## Security
 
 No real API keys are stored in this repository.
@@ -41,12 +67,9 @@ The skill expects credentials through environment variables, for example:
 
 - `MIMO_API_KEY`
 
-## Install
+## Notes
 
-You can install the packaged skill from:
-
-- `dist/mimo-tts-amr.skill`
-
-Or inspect the source directly under:
-
-- `mimo-tts-amr/`
+- MiMo TTS is accessed through `https://api.xiaomimimo.com/v1/chat/completions`
+- the TTS model used is `mimo-v2-tts`
+- the audio payload is returned inside the JSON response, not as a raw audio stream
+- the generated AMR file is intended for downstream delivery workflows such as WeCom voice messages
